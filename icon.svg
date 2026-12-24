@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6B52"/>
+      <stop offset="55%" stop-color="#154D3B"/>
+      <stop offset="100%" stop-color="#0E3327"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D88C"/>
+      <stop offset="100%" stop-color="#D19D3B"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#ECE3CE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full bleed background (maskable-friendly) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Subtle diagonal chess-tile watermark -->
+  <g opacity="0.06" fill="#FFFFFF">
+    <rect x="0" y="0" width="128" height="128"/>
+    <rect x="256" y="0" width="128" height="128"/>
+    <rect x="128" y="128" width="128" height="128"/>
+    <rect x="384" y="128" width="128" height="128"/>
+    <rect x="0" y="256" width="128" height="128"/>
+    <rect x="256" y="256" width="128" height="128"/>
+    <rect x="128" y="384" width="128" height="128"/>
+    <rect x="384" y="384" width="128" height="128"/>
+  </g>
+
+  <!-- Subtle golden inner badge ring -->
+  <circle cx="256" cy="256" r="192" fill="none" stroke="url(#gold)" stroke-width="6" opacity="0.5"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="256" cy="398" rx="112" ry="18" fill="#071C15" opacity="0.5"/>
+
+  <!-- Chess Knight (centered, crisp Staunton-inspired geometry) -->
+  <g transform="translate(86, 66) scale(7.55)">
+    <path d="M22,10 C32.5,11 38.5,18 38,39 L15,39 C15,30 25,32.5 23,18" fill="url(#ivory)" stroke="#0E3327" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M24,18 C24.38,20.91 18.45,25.37 16,27 C13,29 13.18,31.34 11,31 C9.958,30.06 12.41,27.96 11,28 C10,28 11.19,29.23 10,30 C9,30 5.997,31 6,26 C6,24 12,14 12,14 C12,14 13.89,12.1 14,10.5 C13.27,9.506 13.5,8.5 13.5,7.5 C14.5,6.5 16.5,10 16.5,10 L18.5,10 C18.5,10 19.28,8.008 21,7 C22,7 22,10 22,10" fill="url(#ivory)" stroke="#0E3327" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="15" cy="15.5" r="1.45" fill="#154D3B"/>
+    <path d="M24.5,10.5 C31.5,12.5 36.2,19 36,36.5" fill="none" stroke="url(#gold)" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- Minimal golden base bar (resembles open book / chess pedestal) -->
+  <path d="M158 386 Q207 374 256 386 Q305 374 354 386 L348 404 Q302 394 256 404 Q210 394 164 404 Z" fill="url(#gold)"/>
+  <line x1="256" y1="386" x2="256" y2="404" stroke="#0E3327" stroke-width="3" opacity="0.6"/>
+
+  <!-- Small warm sparkle (motivation / focus star) -->
+  <path d="M362 128 L368 146 L386 152 L368 158 L362 176 L356 158 L338 152 L356 146 Z" fill="url(#gold)"/>
+</svg>

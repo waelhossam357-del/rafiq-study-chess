@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>رفيق المذاكرة والشطرنج — خطة الـ 15 يوم</title>
+  <meta name="description" content="تطبيق عربي لتنظيم وقت المذاكرة في 5 مواد ومكافأة نفسك بالشطرنج بدون تشتيت." />
+  <meta name="theme-color" content="#154D3B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="رفيق المذاكرة" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --background: #F4F1EA;
+      --card: #FFFFFF;
+      --border: #E0D9CA;
+      --foreground: #1B2420;
+      --muted-foreground: #5C6B64;
+      --primary: #156248;
+      --primary-foreground: #FFFFFF;
+      --success: #18794E;
+      --warning: #C47F17;
+      --error: #C0392B;
+      --shadow: 0 1px 3px rgba(15, 25, 20, 0.06), 0 1px 2px rgba(15, 25, 20, 0.04);
+      --shadow-lg: 0 10px 28px rgba(15, 25, 20, 0.16);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0F1714;
+        --card: #16221E;
+        --border: #253831;
+        --foreground: #EEF4F1;
+        --muted-foreground: #96ACA3;
+        --primary: #2FA378;
+        --primary-foreground: #091712;
+        --success: #34B67A;
+        --warning: #E5A93B;
+        --error: #EB5757;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --background: #0F1714;
+      --card: #16221E;
+      --border: #253831;
+      --foreground: #EEF4F1;
+      --muted-foreground: #96ACA3;
+      --primary: #2FA378;
+      --primary-foreground: #091712;
+      --success: #34B67A;
+      --warning: #E5A93B;
+      --error: #EB5757;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-words { overflow-wrap: anywhere; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 22px 20px; gap: 20px; }
+    }
+
+    /* Install Banner */
+    .install-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #154D3B, #1E6B52);
+      color: #FFFFFF;
+      box-shadow: var(--shadow);
+    }
+    .install-banner-text { font-size: 13px; }
+    .install-banner-text strong { display: block; font-size: 14px; }
+    .install-banner button.btn-install {
+      background: #F6D88C;
+      color: #0E3327;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .install-banner button.btn-dismiss {
+      background: transparent;
+      color: #E2F1EA;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .brand-icon img { width: 100%; height: 100%; display: block; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted-foreground); }
+
+    .header-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: var(--shadow);
+    }
+    .icon-btn:hover { opacity: 0.85; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) { .card { padding: 20px; } }
+
+    .subcard {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    /* Countdown Banner */
+    .hero-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .hero-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .hero-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
+    .countdown-box {
+      min-width: 78px;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--warning) 16%, var(--background));
+      flex-shrink: 0;
+    }
+    .countdown-num { font-size: 26px; font-weight: 800; line-height: 1.1; }
+    .hero-rule { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .hero-quote { margin: 4px 0; font-size: 14px; font-weight: 500; line-height: 1.55; }
+    .hero-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; color: var(--muted-foreground); margin-top: 6px; }
+    .hero-right { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    @media (min-width: 768px) { .hero-right { width: 224px; } }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+    .metric-card { padding: 13px 14px; border-radius: 14px; }
+    .metric-label { font-size: 12px; color: var(--muted-foreground); margin-bottom: 4px; }
+    .metric-val { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .metric-sub { font-size: 12px; color: var(--muted-foreground); }
+    .metric-hint { font-size: 12px; color: var(--muted-foreground); margin-top: 8px; }
+
+    /* Progress bar */
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-track-sm { height: 6px; border: none; }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      background: var(--primary);
+    }
+
+    /* Nav Tabs */
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: opacity 0.15s, background-color 0.15s;
+      min-height: 40px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* Layouts */
+    .grid-12 { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 900px) {
+      .grid-12 { grid-template-columns: repeat(12, 1fr); gap: 20px; }
+      .col-5 { grid-column: span 5; }
+      .col-6 { grid-column: span 6; }
+      .col-7 { grid-column: span 7; }
+      .col-12 { grid-column: span 12; }
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .row-nowrap { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: opacity 0.15s;
+      min-height: 36px;
+    }
+    .btn:hover { opacity: 0.86; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .btn-lg { padding: 11px 22px; font-size: 14px; border-radius: 12px; min-height: 44px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; min-height: 32px; }
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    .input, .select {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    .input-bg, .select-bg { background: var(--background); }
+    .input:focus, .select:focus { border-color: var(--primary); }
+
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 600px) { .form-row { grid-template-columns: 1.5fr 1fr; } }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+    }
+
+    /* Timer */
+    .timer-ring-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-transition { transition: stroke-dashoffset 0.5s ease-out; }
+    .timer-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 12px;
+    }
+    .timer-digits { font-size: 38px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+    .timer-hint { font-size: 12px; font-weight: 600; margin-top: 6px; }
+
+    /* Tasks */
+    .task-list, .clean-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+    .task-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+    .check-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+    }
+    .task-title { font-size: 14px; font-weight: 500; }
+    .task-done-text { text-decoration: line-through; color: var(--muted-foreground); }
+    .task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-foreground); margin-top: 4px; }
+    .task-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .del-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* Notice Box */
+    .notice-warn {
+      border: 1px solid var(--warning);
+      background: color-mix(in srgb, var(--warning) 13%, var(--card));
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Chessboard */
+    .board-outer { max-width: 410px; margin: 0 auto; width: 100%; }
+    .board-frame { position: relative; border-radius: 12px; overflow: hidden; border: 2px solid var(--border); box-shadow: var(--shadow); }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      direction: ltr;
+      user-select: none;
+      -webkit-user-select: none;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+    .sq {
+      position: relative;
+      border: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .sq-light { background-color: #F0D9B5; color: #7C5A37; }
+    .sq-dark { background-color: #B58863; color: #F5E6CC; }
+    .sq-selected { box-shadow: inset 0 0 0 4px rgba(52, 168, 83, 0.92); background-color: #D7E09E !important; }
+    .sq-hint { box-shadow: inset 0 0 0 4px rgba(245, 158, 11, 0.95); }
+    .sq-last { background-color: rgba(155, 199, 0, 0.45) !important; }
+    .sq-check { background: radial-gradient(circle, rgba(239,68,68,0.92) 0%, rgba(185,28,28,0.85) 60%, rgba(185,28,28,0.2) 100%) !important; }
+    .sq-solved-target { box-shadow: inset 0 0 0 4px rgba(22, 163, 74, 0.95); background-color: #B8DFB0 !important; }
+    .rank-lbl { position: absolute; top: 2px; left: 4px; font-size: 10px; font-weight: 700; opacity: 0.78; pointer-events: none; }
+    .piece-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .piece-wrap svg { width: 82%; height: 82%; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.22)); }
+    .coords-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted-foreground); padding: 6px 6px 0; direction: ltr; }
+    .board-overlay {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      background: rgba(8, 16, 12, 0.56);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      gap: 8px;
+    }
+
+    /* Weekly Chart */
+    .chart-box {
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 20px 0 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
+    .chart-bars { width: 100%; max-width: 38px; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
+    .chart-bar { width: 50%; border-radius: 6px 6px 0 0; transition: height 0.3s; }
+
+    /* Badges & Ranks */
+    .badge-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    /* Subject unit */
+    .unit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      font-size: 12.5px;
+    }
+    .unit-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .unit-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 92vw;
+      animation: popIn 0.22s ease-out;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .muted { color: var(--muted-foreground); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .divider-top { border-top: 1px solid var(--border); padding-top: 10px; }
+    .fw-bold { font-weight: 700; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.35s ease-in-out; }
+    @keyframes popIn {
+      0% { transform: translate(-50%, 8px) scale(0.95); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- PWA Install Banner (appears automatically on Android Chrome when installable) -->
+    <div id="installBanner" class="install-banner hidden">
+      <div class="install-banner-text">
+        <strong>📲 ثبّت «رفيق المذاكرة» على موبايلك</strong>
+        <span>يفتح بشاشة كاملة ويشتغل بدون نت بعد أول زيارة!</span>
+      </div>
+      <div class="flex-wrap">
+        <button id="installAppBtn" type="button" class="btn-install">تثبيت التطبيق</button>
+        <button id="dismissInstallBtn" type="button" class="btn-dismiss">لاحقاً</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon"><img src="./icon.svg" alt="شعار رفيق المذاكرة والشطرنج" /></div>
+        <div style="min-width:0;">
+          <h1 class="truncate">رفيق المذاكرة والشطرنج</h1>
+          <p id="todayDateLabel"></p>
+        </div>
+      </div>
+
+      <div class="header-pills">
+        <div class="pill" title="بنك وقت الشطرنج المكتسب بالمذاكرة">
+          <span>♞</span>
+          <span class="muted">رصيد اللعب:</span>
+          <span id="headerChessBank" class="tabular-nums fw-bold" style="color: var(--success);">0</span>
+          <span class="muted">د</span>
+        </div>
+        <div class="pill" title="سلسلة الأيام المتتالية">
+          <span>🔥</span>
+          <span id="headerStreak" class="tabular-nums">0</span>
+          <span class="muted">يوم</span>
+        </div>
+        <div class="pill" title="المرتبة الحالية">
+          <span id="headerRank">مبتدئ</span>
+          <span class="muted tabular-nums">(<span id="headerXP">0</span> XP)</span>
+        </div>
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="تغيير المظهر (فاتح/داكن)" aria-label="تبديل المظهر">🌙</button>
+        <button id="soundToggleBtn" type="button" class="icon-btn" title="تشغيل/كتم الصوت" aria-label="تبديل الصوت">
+          <span id="soundIcon">🔔</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Countdown & Motivation Banner -->
+    <section class="card hero-banner">
+      <div class="hero-left">
+        <div class="countdown-box">
+          <div class="text-xs muted">الامتحان بعد</div>
+          <div id="examDaysLeft" class="countdown-num tabular-nums">15</div>
+          <div class="text-xs fw-bold">يوم</div>
+        </div>
+        <div style="min-width:0; flex:1;">
+          <div class="flex-wrap">
+            <span class="hero-rule">القاعدة الذهبية: ذاكر أولاً ← اكسب وقت الشطرنج</span>
+            <span class="text-xs muted">•</span>
+            <span id="quoteAuthor" class="text-xs muted"></span>
+          </div>
+          <p id="quoteText" class="hero-quote"></p>
+          <div class="hero-controls">
+            <label style="display:flex;align-items:center;gap:6px;">
+              تاريخ الامتحان:
+              <input id="examDateInput" type="date" dir="ltr" class="input input-bg" style="padding:4px 8px;font-size:12px;" />
+            </label>
+            <button id="nextQuoteBtn" type="button" class="btn-link muted">↻ رسالة تشجيع أخرى</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="subcard" style="padding:10px 12px;">
+          <div class="row-nowrap text-xs">
+            <span class="fw-bold">وضع الإنقاذ</span>
+            <button id="strictModeToggle" type="button" style="border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;"></button>
+          </div>
+          <p class="text-xs muted" style="margin:6px 0 0;line-height:1.4;">كل <strong style="color:var(--foreground);">25 د</strong> مذاكرة = <strong style="color:var(--success);">10 د</strong> شطرنج بدون تأنيب ضمير!</p>
+        </div>
+        <div>
+          <div class="row-nowrap text-xs">
+            <span class="muted">إجمالي المنهج المنجز</span>
+            <span id="overallCurriculumPct" class="fw-bold tabular-nums">0%</span>
+          </div>
+          <div class="bar-track" style="margin-top:5px;">
+            <div id="overallCurriculumBar" class="bar-fill" style="width:0%;background:var(--success);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics-grid">
+      <div class="card metric-card">
+        <div class="metric-label">مذاكرة اليوم</div>
+        <div><span id="statTodayStudyMin" class="metric-val tabular-nums">0</span> <span class="metric-sub">/ <span id="statGoalStudyMin">180</span> د</span></div>
+        <div class="bar-track bar-track-sm"><div id="goalProgressBar" class="bar-fill" style="width:0%;"></div></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label">بنك وقت الشطرنج</div>
+        <div><span id="statChessBank" class="metric-val tabular-nums" style="color:var(--success);">0</span> <span class="metric-sub">د متاحة</span></div>
+        <div id="statChessBankHint" class="metric-hint">ذاكر 25 د لكسب 10 د</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label">وحدات/دروس خلصت</div>
+        <div><span id="statDoneUnits" class="metric-val tabular-nums">0</span> <span class="metric-sub">/ <span id="statTotalUnits">25</span> درس</span></div>
+        <div style="margin-top:8px;"><button id="jumpSubjectsBtn" type="button" class="btn-link" style="color:var(--primary);">افتح الـ 5 مواد ←</button></div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label">شطرنج اليوم</div>
+        <div><span id="statTodayChessMin" class="metric-val tabular-nums">0</span> <span class="metric-sub">د لعب/ألغاز</span></div>
+        <div id="statBalanceHint" class="metric-hint">ابدأ بجلسة مذاكرة أولاً</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav" role="tablist">
+      <button data-tab="planner" type="button" role="tab" class="tab-btn active">⏱️ اليوم والمؤقت</button>
+      <button data-tab="subjects" type="button" role="tab" class="tab-btn">📚 خطة الـ 5 مواد (15 يوم)</button>
+      <button data-tab="puzzles" type="button" role="tab" class="tab-btn">♞ مكافأة الشطرنج والألغاز</button>
+      <button data-tab="progress" type="button" role="tab" class="tab-btn">🏆 تقدمي وتوازني</button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+      <span id="toastIcon">✨</span>
+      <span id="toastText"></span>
+    </div>
+
+    <!-- TAB 1: PLANNER + TIMER -->
+    <main id="tab-planner" class="tab-panel grid-12">
+      <!-- Timer -->
+      <section class="card col-5 stack">
+        <div class="row-nowrap">
+          <h2 class="h2">مؤقت المذاكرة والمكافأة</h2>
+          <span id="timerActiveBadge" class="badge">جاهز</span>
+        </div>
+
+        <div class="flex-wrap" id="timerPresets">
+          <button type="button" data-mode="study25" data-kind="study" data-mins="25" data-xp="40" data-reward="10" data-label="جلسة مذاكرة مركّزة" class="btn btn-sm preset-btn">📚 مذاكرة (25 د)</button>
+          <button type="button" data-mode="study45" data-kind="study" data-mins="45" data-xp="70" data-reward="18" data-label="جلسة تعمّق وحل" class="btn btn-sm preset-btn">🔥 تعمّق (45 د)</button>
+          <button type="button" data-mode="study15" data-kind="study" data-mins="15" data-xp="25" data-reward="6" data-label="مراجعة سريعة" class="btn btn-sm preset-btn">⚡ مراجعة (15 د)</button>
+          <button type="button" data-mode="break5" data-kind="break" data-mins="5" data-xp="5" data-reward="0" data-label="استراحة وتنفس" class="btn btn-sm preset-btn">☕ راحة (5 د)</button>
+          <button type="button" data-mode="chess10" data-kind="chess" data-mins="10" data-xp="15" data-reward="-10" data-label="مكافأة شطرنج / رابيد" class="btn btn-sm preset-btn">♞ مكافأة (10 د)</button>
+        </div>
+
+        <div id="timerSubjectRow" class="subcard row-nowrap" style="padding:8px 12px;">
+          <label for="timerSubjectSelect" class="text-xs fw-bold muted">المادة:</label>
+          <select id="timerSubjectSelect" class="select select-bg" style="border:none;padding:2px 4px;font-weight:700;flex:1;">
+            <option value="math">📐 الماث (Math)</option>
+            <option value="science">🔬 الساينس (Science)</option>
+            <option value="arabic">📖 العربي</option>
+            <option value="english">🌍 الإنجليزي</option>
+            <option value="history">🏛️ التاريخ</option>
+          </select>
+        </div>
+
+        <div class="subcard" style="text-align:center;padding:9px 12px;">
+          <div class="text-xs muted">الجلسة الحالية</div>
+          <div id="timerSessionTitle" class="text-sm fw-bold truncate">جلسة مذاكرة مركّزة — الماث</div>
+        </div>
+
+        <div id="timerChessLockNotice" class="notice-warn hidden">
+          <strong>استنى ثانية يا بطل! ✋</strong>
+          رصيد الشطرنج عندك أقل من المطلوب حالياً. ذاكر جلسة وحدة (25 د) علشان تكسب <strong>+10 د</strong> لعب شطرنج من غير أي تأنيب ضمير!
+          <div style="margin-top:8px;">
+            <button id="switchToStudyBtn" type="button" class="btn-link" style="color:var(--primary);">← حوّل لمؤقت مذاكرة (25 د)</button>
+          </div>
+        </div>
+
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="var(--border)" stroke-width="10" opacity="0.55"></circle>
+            <circle id="timerRing" class="ring-transition" cx="100" cy="100" r="88" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="timer-center">
+            <div id="timerDisplay" dir="ltr" class="timer-digits tabular-nums">25:00</div>
+            <div id="timerRewardHint" class="timer-hint" style="color:var(--success);">+10 د شطرنج • +40 XP</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <button id="timerToggleBtn" type="button" class="btn btn-primary btn-lg">ابدأ المذاكرة</button>
+          <button id="timerResetBtn" type="button" class="btn btn-lg">إعادة</button>
+        </div>
+
+        <div class="row divider-top text-xs">
+          <button id="timerFinishEarlyBtn" type="button" class="btn-link" style="color:var(--success);">✓ أنهيت الجلسة — سجّلها الآن</button>
+          <label class="muted" style="display:flex;align-items:center;gap:6px;">
+            هدف المذاكرة:
+            <select id="dailyGoalSelect" class="select select-bg" style="padding:4px 8px;font-size:12px;">
+              <option value="90">ساعة ونص (90 د)</option>
+              <option value="120">ساعتان (120 د)</option>
+              <option value="180">3 ساعات (180 د)</option>
+              <option value="240">4 ساعات (240 د)</option>
+              <option value="300">5 ساعات (300 د)</option>
+              <option value="360">6 ساعات (360 د)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section class="card col-7 stack">
+        <div class="row">
+          <div>
+            <h2 class="h2">جدول اليوم (مذاكرة + مكافأة شطرنج)</h2>
+            <p class="text-xs muted" style="margin:2px 0 0;">ابدأ بأصغر خطوة الآن لكسر التوتر؛ كل مهمة مذاكرة تزود رصيد الشطرنج.</p>
+          </div>
+          <button id="generateTodayPlanBtn" type="button" class="btn btn-sm">🔄 ولّد مهام اليوم</button>
+        </div>
+
+        <div class="flex-wrap" id="taskFilters">
+          <button type="button" data-filter="all" class="btn btn-sm filter-btn">الكل</button>
+          <button type="button" data-filter="study" class="btn btn-sm filter-btn">المذاكرة فقط</button>
+          <button type="button" data-filter="chess" class="btn btn-sm filter-btn">مكافأة الشطرنج</button>
+          <button type="button" data-filter="done" class="btn btn-sm filter-btn">المكتملة</button>
+        </div>
+
+        <form id="addTaskForm" class="subcard stack-sm">
+          <div class="form-row">
+            <input id="taskTitleInput" type="text" required placeholder="مثال: حل 5 مسائل معادلات ماث أو حفظ كلمات أول وحدة..." class="input" />
+            <select id="taskCategoryInput" class="select">
+              <option value="math">📐 ماث (Math)</option>
+              <option value="science">🔬 ساينس (Science)</option>
+              <option value="arabic">📖 عربي</option>
+              <option value="english">🌍 إنجليزي</option>
+              <option value="history">🏛️ تاريخ</option>
+              <option value="chess">♞ مكافأة شطرنج</option>
+              <option value="life">☕ استراحة / يومي</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="flex-wrap text-xs muted">
+              <label style="display:flex;align-items:center;gap:5px;">
+                الوقت:
+                <input id="taskTimeInput" type="time" dir="ltr" class="input" style="padding:4px 8px;font-size:12px;" />
+              </label>
+              <label style="display:flex;align-items:center;gap:5px;">
+                المدة:
+                <input id="taskDurationInput" type="number" min="5" max="120" step="5" value="25" class="input tabular-nums" style="width:62px;padding:4px 8px;font-size:12px;" />
+                <span>د</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">+ إضافة للجدول</button>
+          </div>
+        </form>
+
+        <ul id="taskList" class="task-list"></ul>
+        <div id="emptyTasksState" class="empty-state hidden">لا توجد مهام في هذا القسم حالياً. اضغط «ولّد مهام اليوم» أو أضف مهمة!</div>
+      </section>
+    </main>
+
+    <!-- TAB 2: 5 SUBJECTS -->
+    <main id="tab-subjects" class="tab-panel stack hidden">
+      <section class="card stack">
+        <div class="row">
+          <div>
+            <h2 class="h2">خارطة إنقاذ الـ 15 يوم (من الصفر للامتحان)</h2>
+            <p class="text-xs muted" style="margin:2px 0 0;">مفيش مستحيل! السر مش السهر العشوائي — السر إنك تقسّم المنهج لخطوات صغيرة وتكافئ نفسك بذكاء.</p>
+          </div>
+          <span id="rescueDailySuggestion" class="badge" style="color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--background));font-weight:700;"></span>
+        </div>
+
+        <div class="grid-3 text-xs">
+          <div class="subcard">
+            <div class="fw-bold text-sm" style="color:var(--primary);margin-bottom:4px;">الأيام 1–5: لمّ الأساسيات</div>
+            <p class="muted" style="margin:0;line-height:1.55;">لا تحفظ كل سطر! افهم الفكرة الأساسية لكل درس، اكتب القوانين أو التواريخ المهمة في ورقة ملخص، وحل أبسط 3 أسئلة.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold text-sm" style="color:var(--warning);margin-bottom:4px;">الأيام 6–10: استكمال + تطبيق</div>
+            <p class="muted" style="margin:0;line-height:1.55;">كمّل باقي الدروس، ركّز على حل مسائل الماث والساينس، قواعد الإنجليزي والنحو العربي، وأسئلة «بم تفسر / قارن» في التاريخ.</p>
+          </div>
+          <div class="subcard">
+            <div class="fw-bold text-sm" style="color:var(--success);margin-bottom:4px;">الأيام 11–15: امتحانات ومراجعة</div>
+            <p class="muted" style="margin:0;line-height:1.55;">حل امتحانات سنوات سابقة بوقت حقيقي، راجع أخطاءك فقط، ونام كويس قبل الامتحان! المذاكرة الهادئة تضاعف تركيزك.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="subjectsGrid" class="grid-2" style="gap:16px;"></section>
+    </main>
+
+    <!-- TAB 3: PUZZLES -->
+    <main id="tab-puzzles" class="tab-panel grid-12 hidden">
+      <div id="puzzleLockBanner" class="notice-warn col-12 row hidden">
+        <div style="flex:1;min-width:220px;">
+          <div class="text-sm fw-bold">🧠 الشطرنج هنا مكافأة لمذاكرتك، مش سبب لتأخيرك!</div>
+          <p class="text-xs muted" style="margin:4px 0 0;">ذاكر ولو <strong>15–25 دقيقة</strong> في أي مادة عشان تفتح رصيد اللعب والألغاز براحتك. (أو تقدر تغيّر وضع الإنقاذ من الأعلى.)</p>
+        </div>
+        <button id="puzzleGoStudyBtn" type="button" class="btn btn-primary btn-sm">⏱️ ابدأ جلسة مذاكرة الآن</button>
+      </div>
+
+      <section class="card col-6 stack">
+        <div class="row-nowrap">
+          <div>
+            <h2 id="puzzleTitle" class="h2">اللغز 1</h2>
+            <p class="text-xs muted" style="margin:2px 0 0;">الدور على <strong style="color:var(--foreground);">الأبيض</strong> — كش مات في نقلة واحدة! (كل لغز يكلف 5 د من رصيدك)</p>
+          </div>
+          <span id="puzzleStatusBadge" class="badge">غير محلول</span>
+        </div>
+
+        <div class="board-outer">
+          <div class="board-frame">
+            <div id="chessBoard" class="board-grid"></div>
+            <div id="boardLockOverlay" class="board-overlay hidden">
+              <div style="font-size:32px;">🔒</div>
+              <div class="text-sm fw-bold">مقفول مؤقتاً لحماية وقت مذاكرتك</div>
+              <div class="text-xs" style="opacity:0.9;">تحتاج 5 دقائق على الأقل في رصيد الشطرنج (أكمل جلسة مذاكرة سريعة لفتحه فوراً!)</div>
+            </div>
+          </div>
+          <div class="coords-row"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+        </div>
+
+        <div id="puzzleFeedback" class="subcard text-sm" style="line-height:1.55;">
+          اضغط على القطعة البيضاء التي تريد تحريكها، ثم اضغط على المربع الهدف لتحقيق كش مات.
+        </div>
+
+        <div class="row">
+          <div class="flex-wrap">
+            <button id="puzzleHintBtn" type="button" class="btn btn-sm">💡 تلميح</button>
+            <button id="puzzleResetBtn" type="button" class="btn btn-sm">↺ إعادة</button>
+          </div>
+          <button id="puzzleNextBtn" type="button" class="btn btn-primary btn-sm">اللغز التالي ←</button>
+        </div>
+      </section>
+
+      <section class="col-6 stack">
+        <div class="card stack">
+          <div class="row-nowrap">
+            <h3 class="h2">مكتبة ألغاز المكافأة</h3>
+            <span class="text-xs muted tabular-nums"><span id="puzzleCountSolved">0</span> / 6 مكتملة</span>
+          </div>
+          <div id="puzzleListGrid" class="grid-2"></div>
+        </div>
+
+        <div class="card stack-sm">
+          <h3 class="h3">إزاي الشطرنج يساعدك في المذاكرة بدل ما يعطّلك؟</h3>
+          <ul class="clean-list text-xs muted" style="line-height:1.6;">
+            <li><strong style="color:var(--foreground);">1.</strong> عامِل الشطرنج كمكافأة قصيرة (10 د) بعد كل 25–45 د مذاكرة، مش كبداية ليومك.</li>
+            <li><strong style="color:var(--foreground);">2.</strong> في أيام الامتحانات، الألغاز السريعة أحلى من البولت لأنها لا تشدّك لعشر مباريات متتالية!</li>
+            <li><strong style="color:var(--foreground);">3.</strong> بنفس منطق الشطرنج: خطّط 3 خطوات قدّام — ابدأ بالمهم والأسهل في المادة عشان تكسب ثقة.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4: PROGRESS -->
+    <main id="tab-progress" class="tab-panel stack hidden">
+      <div class="grid-12">
+        <section class="card col-7 stack">
+          <div class="row">
+            <div>
+              <h2 class="h2">توازن آخر 7 أيام (مذاكرة vs شطرنج)</h2>
+              <p class="text-xs muted" style="margin:2px 0 0;">هدفك اليومي للمذاكرة: <span id="chartGoalLabel">180</span> د</p>
+            </div>
+            <div class="flex-wrap text-xs">
+              <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:3px;background:var(--primary);display:inline-block;"></span> مذاكرة</span>
+              <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:3px;background:var(--warning);display:inline-block;"></span> شطرنج</span>
+            </div>
+          </div>
+          <div id="weeklyChart" class="chart-box"></div>
+        </section>
+
+        <section class="card col-5 stack">
+          <h2 class="h2">توزيع المذاكرة على الـ 5 مواد</h2>
+          <div id="subjectMinutesBars" class="stack-sm text-xs"></div>
+        </section>
+      </div>
+
+      <section class="card stack">
+        <div class="row-nowrap">
+          <h2 class="h2">أوسمة الإنقاذ والتوازن</h2>
+          <span id="badgesCountLabel" class="text-xs muted tabular-nums">0 / 6 مفتوحة</span>
+        </div>
+        <div id="badgesGrid" class="grid-3"></div>
+      </section>
+
+      <div class="grid-12">
+        <section class="card col-5 stack">
+          <h2 class="h2">سلّم المراتب</h2>
+          <ul id="rankLadder" class="clean-list"></ul>
+        </section>
+
+        <section class="card col-7 stack">
+          <div class="row">
+            <h2 class="h2">سجل الجلسات الأخيرة</h2>
+            <button id="resetAllDataBtn" type="button" class="btn btn-sm muted">إعادة ضبط البيانات</button>
+          </div>
+          <ul id="sessionLogList" class="clean-list text-xs"></ul>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'chess_study_companion_v2';
+      const THEME_KEY = 'rafiq_theme_pref';
+
+      // ---------- Theme Toggle ----------
+      function applyTheme(theme) {
+        const btn = document.getElementById('themeToggleBtn');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          btn.textContent = prefersDark ? '☀️' : '🌙';
+        }
+      }
+      applyTheme(localStorage.getItem(THEME_KEY));
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const curr = document.documentElement.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDarkNow = curr ? curr === 'dark' : prefersDark;
+        const next = isDarkNow ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+
+      // ---------- PWA Service Worker & Install Prompt ----------
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      let deferredInstallPrompt = null;
+      const installBanner = document.getElementById('installBanner');
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!sessionStorage.getItem('dismissInstall')) {
+          installBanner.classList.remove('hidden');
+        }
+      });
+      document.getElementById('installAppBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          showToast('تم تثبيت التطبيق على موبايلك!', '📲');
+        }
+        deferredInstallPrompt = null;
+        installBanner.classList.add('hidden');
+      });
+      document.getElementById('dismissInstallBtn').addEventListener('click', () => {
+        sessionStorage.setItem('dismissInstall', '1');
+        installBanner.classList.add('hidden');
+      });
+      window.addEventListener('appinstalled', () => {
+        installBanner.classList.add('hidden');
+        showToast('أهلاً بك! التطبيق الآن مثبت وجاهز بدون نت.', '🎉');
+      });
+
+      // ---------- Core App Data ----------
+      function getTodayKey(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      const SUBJECTS_META = {
+        math: { name: 'الماث', full: 'الماث (Math)', icon: '📐', tip: 'افهم القانون وحل 3–5 مسائل بإيدك بدل القراءة فقط.' },
+        science: { name: 'الساينس', full: 'الساينس (Science)', icon: '🔬', tip: 'لخّص المفاهيم والرسومات والتجارب في نقاط قصيرة.' },
+        arabic: { name: 'العربي', full: 'العربي', icon: '📖', tip: 'ابدأ بقاعدة نحو واحدة يومياً + أفكار درس قراءة أو نص.' },
+        english: { name: 'الإنجليزي', full: 'الإنجليزي', icon: '🌍', tip: 'احفظ 15–20 كلمة أساسية + قاعدة جرامر + قطعة فهم سريعة.' },
+        history: { name: 'التاريخ', full: 'التاريخ', icon: '🏛️', tip: 'احفظها كقصة: سبب ← حدث ← نتيجة، وسجّل التواريخ في جدول.' }
+      };
+
+      const CATEGORY_META = {
+        math: { label: 'ماث', icon: '📐', kind: 'study' },
+        science: { label: 'ساينس', icon: '🔬', kind: 'study' },
+        arabic: { label: 'عربي', icon: '📖', kind: 'study' },
+        english: { label: 'إنجليزي', icon: '🌍', kind: 'study' },
+        history: { label: 'تاريخ', icon: '🏛️', kind: 'study' },
+        chess: { label: 'شطرنج (مكافأة)', icon: '♞', kind: 'chess' },
+        life: { label: 'استراحة / يومي', icon: '☕', kind: 'life' }
+      };
+
+      const QUOTES = [
+        { text: 'مش محتاج تذاكر كل حاجة في يوم واحد — ابدأ بس بـ 25 دقيقة دلوقتي، وهتلاقي نفسك كملت!', author: 'رسالة إنقاذ' },
+        { text: '15 يوم × 4 ساعات تركيز يومياً = 60 ساعة كاملة للـ 5 مواد، يعني 12 ساعة لكل مادة! لسه بدري وتلحق.', author: 'حساب منطقي' },
+        { text: 'لما تخلص جلسة المذاكرة وتلعب شطرنج بعديها، طعم الفوز بيبقى أحلى 100 مرة من غير تأنيب ضمير.', author: 'قاعدة المكافأة' },
+        { text: 'تأنيب الضمير بيضيع وقت أكتر من المذاكرة نفسها — اقفل صفحة إمبارح وابدأ بأسهل درس دلوقتي.', author: 'تركيز هادئ' },
+        { text: 'زي الشطرنج بالظبط: متبصّش على الماتش كله مرة واحدة، فكّر بس في النقلة الجاية!', author: 'تفكير بطل' },
+        { text: 'الامتحانات مش بتحتاج حفظ أعمى — بتحتاج فهم الأساسيات وحل أسئلة عليها بهدوء.', author: 'نصيحة ذكية' }
+      ];
+
+      const RANKS = [
+        { minXP: 0, title: 'مبتدئ طموح', icon: '♙', desc: 'بداية كسر التراكم' },
+        { minXP: 120, title: 'منظّم ذكي', icon: '♘', desc: 'تبدأ المذاكرة قبل اللعب' },
+        { minXP: 300, title: 'بطل البومودورو', icon: '♗', desc: 'تلتزم بجلسات تركيز يومية' },
+        { minXP: 600, title: 'قاهر الامتحانات', icon: '♖', desc: 'سيطرت على المواد الخمس' },
+        { minXP: 1000, title: 'أستاذ التوازن', icon: '♕', desc: 'تفوّق في المذاكرة والشطرنج معاً' },
+        { minXP: 1600, title: 'أسطورة الـ 15 يوم', icon: '♔', desc: 'جاهز تماماً للامتحان!' }
+      ];
+
+      const PUZZLES = [
+        {
+          id: 'backrank',
+          title: 'كش مات الممر الخلفي',
+          difficulty: 'سهل',
+          hint: 'حرك الرخ البيضاء (e1) إلى الصف الثامن لتستغل أن الملك الأسود محبوس خلف بيادقه.',
+          explanation: 'أحسنت! نقلة Re8# هي كش مات الممر الخلفي؛ الملك الأسود محاصر خلف بيادقه f7 و g7 و h7.',
+          pieces: { g1: 'K', e1: 'R', f2: 'P', g2: 'P', h2: 'P', g8: 'k', f7: 'p', g7: 'p', h7: 'p' },
+          from: 'e1', to: 'e8', checkSquare: 'g8', san: 'Re8#'
+        },
+        {
+          id: 'protected_queen',
+          title: 'كش مات الوزير المحمي',
+          difficulty: 'سهل',
+          hint: 'البيدق الأبيض في f6 يحرس مربعاً قريباً جداً من الملك الأسود! ضع الوزير في ذلك المربع.',
+          explanation: 'ممتاز! نقلة Qg7# قاتلة لأن البيدق الأبيض على f6 يحمي الوزير، فلا يستطيع الملك أخذه.',
+          pieces: { g1: 'K', g4: 'Q', f6: 'P', g8: 'k', f7: 'p', h7: 'p', a8: 'r' },
+          from: 'g4', to: 'g7', checkSquare: 'g8', san: 'Qg7#'
+        },
+        {
+          id: 'arabian',
+          title: 'الكش مات العربية',
+          difficulty: 'متوسط',
+          hint: 'الحصان الأبيض في f6 يراقب مربعي g8 و h7. حرك الرخ البيضاء (a7) لدعم هذا الكمين!',
+          explanation: 'رائع! الكش مات العربية (Rh7#): الحصان يحمي الرخ ويغلق مخرج g8 أمام الملك.',
+          pieces: { g1: 'K', f6: 'N', a7: 'R', h8: 'k' },
+          from: 'a7', to: 'h7', checkSquare: 'h8', san: 'Rh7#'
+        },
+        {
+          id: 'smothered',
+          title: 'الكش مات المخنوقة',
+          difficulty: 'متوسط',
+          hint: 'الملك الأسود محاط بقطعه بالكامل! اقفز بالحصان الأبيض (e5) لتوجيه كش لا يمكن صدّه.',
+          explanation: 'ضربة عبقرية! نقلة Nf7#؛ الملك الأسود عاجز عن التحرك لأن رخّه وبيادقه تسد جميع المربعات من حوله.',
+          pieces: { g1: 'K', e5: 'N', h8: 'k', g8: 'r', g7: 'p', h7: 'p' },
+          from: 'e5', to: 'f7', checkSquare: 'h8', san: 'Nf7#'
+        },
+        {
+          id: 'ladder',
+          title: 'كش مات السلّم بالرخّين',
+          difficulty: 'سهل',
+          hint: 'الرخ على a7 تقطع الصف السابع تماماً. اصعد بالرخ الأخرى (b1) إلى الصف الثامن!',
+          explanation: 'أحسنت! نقلة Rb8# تُكمل كش مات السلّم: رخّ تغطي الصف السابع والأخرى توجّه الكش مات على الصف الثامن.',
+          pieces: { e1: 'K', a7: 'R', b1: 'R', e8: 'k' },
+          from: 'b1', to: 'b8', checkSquare: 'e8', san: 'Rb8#'
+        },
+        {
+          id: 'battery',
+          title: 'بطارية الوزير والفيل',
+          difficulty: 'متوسط',
+          hint: 'الفيل الأبيض على d3 يصوّب على مربع h7 المحاذي للملك الأسود. استغل ذلك بالوزير!',
+          explanation: 'مثالي! نقلة Qh7# تنجح لأن الفيل يحمي الوزير على h7 والملك محاصر بقطعه.',
+          pieces: { g1: 'K', h5: 'Q', d3: 'B', g8: 'k', f8: 'r', f7: 'p', g7: 'p' },
+          from: 'h5', to: 'h7', checkSquare: 'g8', san: 'Qh7#'
+        }
+      ];
+
+      const PIECE_SVG = {
+        K: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>`,
+        Q: `<svg viewBox="0 0 45 45"><g fill="#fff" fill-rule="evenodd" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1 4 0 2 2 0 1 1-4 0zm12.5-4.5a2 2 0 1 1 4 0 2 2 0 1 1-4 0zm12.5 4.5a2 2 0 1 1 4 0 2 2 0 1 1-4 0zM4 17a2 2 0 1 1 4 0 2 2 0 1 1-4 0zm33 0a2 2 0 1 1 4 0 2 2 0 1 1-4 0z"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z" stroke-linecap="butt"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt"/><path d="M11 38.5a35 35 1 0 0 23 0" fill="none"/></g></svg>`,
+        R: `<svg viewBox="0 0 45 45"><g fill="#fff" fill-rule="evenodd" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zm3-3v-4h21v4H12zm-1-22V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M11 14h23" fill="none" stroke-linejoin="miter"/></g></svg>`,
+        B: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#fff" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke-linejoin="miter"/></g></svg>`,
+        N: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#fff"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#fff"/><circle cx="15" cy="15.5" r="1" fill="#1f2937"/></g></svg>`,
+        P: `<svg viewBox="0 0 45 45"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+        k: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#1f2937" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#1f2937"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#e5e7eb"/></g></svg>`,
+        r: `<svg viewBox="0 0 45 45"><g fill="#1f2937" fill-rule="evenodd" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zm3.5-7l1.5-2.5h17l1.5 2.5h-20zm-.5 4v-4h21v4H12z" stroke-linecap="butt"/><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt"/><path d="M12 35.5h21m-20-4h19m-18-2h17m-17-13h17M11 14h23" fill="none" stroke="#e5e7eb" stroke-width="1"/></g></svg>`,
+        p: `<svg viewBox="0 0 45 45"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#1f2937" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      };
+
+      function defaultSubjects() {
+        return {
+          math: [
+            { id: 'm1', title: 'الوحدة 1: الأساسيات والقوانين الأولى', done: false },
+            { id: 'm2', title: 'الوحدة 2: حل تمارين وتطبيقات', done: false },
+            { id: 'm3', title: 'الوحدة 3: الدرس الثالث + أمثلة', done: false },
+            { id: 'm4', title: 'الوحدة 4: الدرس الرابع + تمارين', done: false },
+            { id: 'm5', title: 'مراجعة نهائية وحل امتحان شامل', done: false }
+          ],
+          science: [
+            { id: 's1', title: 'الوحدة 1: قراءة وتلخيص المفاهيم', done: false },
+            { id: 's2', title: 'الوحدة 2: التجارب والقوانين المهمة', done: false },
+            { id: 's3', title: 'الوحدة 3: الدرس الثالث + رسومات', done: false },
+            { id: 's4', title: 'الوحدة 4: الدرس الرابع + مراجعة', done: false },
+            { id: 's5', title: 'حل امتحان شامل على المنهج', done: false }
+          ],
+          arabic: [
+            { id: 'a1', title: 'النحو: أهم القواعد والتدريبات', done: false },
+            { id: 'a2', title: 'القراءة: تلخيص الدروس الأساسية', done: false },
+            { id: 'a3', title: 'النصوص: المعاني ومواطن الجمال', done: false },
+            { id: 'a4', title: 'التعبير والإملاء: تدريب سريع', done: false },
+            { id: 'a5', title: 'حل امتحان عربي كامل', done: false }
+          ],
+          english: [
+            { id: 'e1', title: 'Unit 1 & 2: كلمات + جرامر', done: false },
+            { id: 'e2', title: 'Unit 3 & 4: كلمات + جرامر', done: false },
+            { id: 'e3', title: 'Unit 5 & 6: كلمات + جرامر', done: false },
+            { id: 'e4', title: 'تدريب قطع فهم + براجراف', done: false },
+            { id: 'e5', title: 'حل امتحان إنجليزي كامل', done: false }
+          ],
+          history: [
+            { id: 'h1', title: 'الدرس 1: أهم الأحداث والشخصيات', done: false },
+            { id: 'h2', title: 'الدرس 2: أسباب ونتائج + تواريخ', done: false },
+            { id: 'h3', title: 'الدرس 3: ملخص سريع ومقارنات', done: false },
+            { id: 'h4', title: 'الدرس 4: مراجعة أسئلة بم تفسر', done: false },
+            { id: 'h5', title: 'حل امتحان تاريخ كامل', done: false }
+          ]
+        };
+      }
+
+      function defaultTasks() {
+        return [
+          { id: 't1', title: 'بداية سهلة: تلخيص أول درس ماث + حل 3 مسائل', category: 'math', time: '16:30', duration: 25, done: false },
+          { id: 't2', title: 'ساينس: قراءة وفهم أول جزء من الوحدة 1', category: 'science', time: '17:05', duration: 25, done: false },
+          { id: 't3', title: 'مكافأة شطرنج (تُفتح بعد أول جلستين مذاكرة!)', category: 'chess', time: '17:35', duration: 10, done: false },
+          { id: 't4', title: 'عربي: مراجعة قاعدة نحو واحدة وحل تدريباتها', category: 'arabic', time: '17:55', duration: 25, done: false },
+          { id: 't5', title: 'إنجليزي: حفظ أهم كلمات الوحدة 1 + القاعدة', category: 'english', time: '18:30', duration: 25, done: false },
+          { id: 't6', title: 'تاريخ: تلخيص أهم أحداث وتواريخ الدرس 1', category: 'history', time: '19:05', duration: 25, done: false }
+        ];
+      }
+
+      function defaultState() {
+        return {
+          xp: 0,
+          streak: 0,
+          lastActiveDate: null,
+          soundEnabled: true,
+          strictMode: true,
+          chessBankMin: 0,
+          examDate: getTodayKey(15),
+          dailyGoalStudyMin: 180,
+          totalStudySessions: 0,
+          totalStudyMinutes: 0,
+          totalChessMinutes: 0,
+          totalTasksDone: 0,
+          dailyStudyMinutes: {},
+          dailyChessMinutes: {},
+          subjectMinutes: { math: 0, science: 0, arabic: 0, english: 0, history: 0 },
+          subjects: defaultSubjects(),
+          solvedPuzzles: [],
+          sessions: [],
+          tasks: defaultTasks()
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              ...defaultState(),
+              ...p,
+              subjectMinutes: { ...defaultState().subjectMinutes, ...(p.subjectMinutes || {}) },
+              subjects: { ...defaultSubjects(), ...(p.subjects || {}) }
+            };
+          }
+        } catch {}
+        return defaultState();
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+      let state = loadState();
+      let quoteIdx = 0;
+      let currentTab = 'planner';
+      let currentFilter = 'all';
+      let resetConfirmArmed = false;
+      let resetConfirmTimer = null;
+
+      let timerMode = 'study25';
+      let timerKind = 'study';
+      let timerSubject = 'math';
+      let timerDurationSec = 25 * 60;
+      let timerRemainingSec = 25 * 60;
+      let timerXP = 40;
+      let timerRewardMin = 10;
+      let timerLabel = 'جلسة مذاكرة مركّزة';
+      let timerRunning = false;
+      let timerInterval = null;
+      let timerLinkedTaskId = null;
+
+      let currentPuzzleIdx = 0;
+      let selectedSquare = null;
+      let showHint = false;
+      let solvedMoveAnimation = false;
+
+      let audioCtx = null;
+      function playSound(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const notes = { success: [523.25, 659.25, 783.99], complete: [440, 554.37, 659.25, 880], move: [320], error: [185] }[type] || [440];
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type === 'error' ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(type === 'move' ? 0.05 : 0.08, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + (type === 'move' ? 0.08 : 0.35));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.38);
+          });
+        } catch {}
+      }
+
+      let toastTimeout = null;
+      function showToast(text, icon = '✨') {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = text;
+        document.getElementById('toastIcon').textContent = icon;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.classList.add('hidden'), 3600);
+      }
+
+      function getDaysLeft() {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const target = new Date(`${state.examDate}T00:00:00`);
+        if (Number.isNaN(target.getTime())) return 15;
+        return Math.max(0, Math.ceil((target - today) / 86400000));
+      }
+
+      function touchStreak() {
+        const today = getTodayKey();
+        const yesterday = getTodayKey(-1);
+        if (state.lastActiveDate === today) return;
+        state.streak = state.lastActiveDate === yesterday ? (state.streak || 0) + 1 : 1;
+        state.lastActiveDate = today;
+      }
+
+      function getRankInfo(xp) {
+        let current = RANKS[0], next = RANKS[1];
+        for (let i = 0; i < RANKS.length; i++) {
+          if (xp >= RANKS[i].minXP) { current = RANKS[i]; next = RANKS[i + 1] || null; }
+        }
+        const pct = next ? Math.min(100, Math.round(((xp - current.minXP) / (next.minXP - current.minXP)) * 100)) : 100;
+        return { current, next, pct };
+      }
+
+      function grantXP(amount, reasonText) {
+        const before = getRankInfo(state.xp).current.title;
+        state.xp += amount;
+        touchStreak();
+        saveState();
+        const after = getRankInfo(state.xp).current.title;
+        if (after !== before) {
+          playSound('complete');
+          showToast(`ترقية ممتازة! أصبحت الآن «${after}» (+${amount} XP)`, '🎉');
+        } else {
+          showToast(`${reasonText} (+${amount} XP)`, '✨');
+        }
+        renderAllStats();
+      }
+
+      function getUnitTotals() {
+        let done = 0, total = 0;
+        Object.keys(SUBJECTS_META).forEach(k => {
+          const arr = state.subjects[k] || [];
+          total += arr.length;
+          done += arr.filter(u => u.done).length;
+        });
+        return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function renderDateAndQuote() {
+        try {
+          document.getElementById('todayDateLabel').textContent = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+        } catch {
+          document.getElementById('todayDateLabel').textContent = getTodayKey();
+        }
+        const q = QUOTES[quoteIdx % QUOTES.length];
+        document.getElementById('quoteText').textContent = `"${q.text}"`;
+        document.getElementById('quoteAuthor').textContent = q.author;
+      }
+
+      function renderAllStats() {
+        const today = getTodayKey();
+        const todayStudy = state.dailyStudyMinutes[today] || 0;
+        const todayChess = state.dailyChessMinutes[today] || 0;
+        const goalStudy = state.dailyGoalStudyMin || 180;
+        const goalPct = Math.min(100, Math.round((todayStudy / goalStudy) * 100));
+        const daysLeft = getDaysLeft();
+        const rank = getRankInfo(state.xp);
+        const units = getUnitTotals();
+
+        document.getElementById('headerChessBank').textContent = state.chessBankMin || 0;
+        document.getElementById('headerStreak').textContent = state.streak || 0;
+        document.getElementById('headerRank').textContent = rank.current.title;
+        document.getElementById('headerXP').textContent = state.xp;
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔔' : '🔕';
+
+        document.getElementById('examDaysLeft').textContent = daysLeft;
+        document.getElementById('examDateInput').value = state.examDate;
+
+        const strictBtn = document.getElementById('strictModeToggle');
+        strictBtn.textContent = state.strictMode ? 'مفعّل 🔒' : 'مرن 🔓';
+        strictBtn.style.background = state.strictMode ? 'var(--success)' : 'var(--card)';
+        strictBtn.style.color = state.strictMode ? '#fff' : 'var(--muted-foreground)';
+        strictBtn.style.border = state.strictMode ? 'none' : '1px solid var(--border)';
+
+        document.getElementById('overallCurriculumPct').textContent = `${units.pct}%`;
+        document.getElementById('overallCurriculumBar').style.width = `${units.pct}%`;
+
+        document.getElementById('statTodayStudyMin').textContent = todayStudy;
+        document.getElementById('statGoalStudyMin').textContent = goalStudy;
+        document.getElementById('goalProgressBar').style.width = `${goalPct}%`;
+        document.getElementById('dailyGoalSelect').value = String(goalStudy);
+        document.getElementById('chartGoalLabel').textContent = goalStudy;
+
+        document.getElementById('statChessBank').textContent = state.chessBankMin || 0;
+        document.getElementById('statChessBankHint').textContent =
+          (state.chessBankMin || 0) >= 10 ? 'مكافأتك جاهزة — استمتع بها!' :
+          (state.chessBankMin || 0) >= 5 ? 'يكفي لغز شطرنج واحد!' : 'ذاكر 25 د لكسب 10 د لعب';
+
+        document.getElementById('statDoneUnits').textContent = units.done;
+        document.getElementById('statTotalUnits').textContent = units.total;
+        document.getElementById('statTodayChessMin').textContent = todayChess;
+        document.getElementById('statBalanceHint').textContent =
+          todayStudy === 0 && todayChess === 0 ? 'ابدأ بجلسة مذاكرة أولاً' :
+          todayStudy >= todayChess * 2 ? 'توازن ممتاز جداً 👏' :
+          todayChess > todayStudy ? 'ركّز أكتر على المذاكرة اليوم!' : 'قريب من التوازن المثالي';
+
+        document.getElementById('puzzleCountSolved').textContent = state.solvedPuzzles.length;
+        const remainingUnits = Math.max(0, units.total - units.done);
+        const perDay = daysLeft > 0 ? Math.ceil(remainingUnits / Math.max(1, daysLeft - 2)) : remainingUnits;
+        document.getElementById('rescueDailySuggestion').textContent =
+          remainingUnits === 0 ? 'خلّصت كل الوحدات! ركّز على الحل 🎉' :
+          `المتبقي: ${remainingUnits} درس • ${perDay} درس يومياً للحاق قبل المراجعة`;
+      }
+
+      function switchTab(tabName) {
+        currentTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+        if (tabName === 'subjects') renderSubjectsTab();
+        if (tabName === 'puzzles') renderPuzzle();
+        if (tabName === 'progress') renderProgressTab();
+      }
+
+      // ---------- Timer ----------
+      const RING_CIRC = 2 * Math.PI * 88;
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+      function isChessTimerLocked() {
+        return timerKind === 'chess' && state.strictMode && (state.chessBankMin || 0) < Math.abs(timerRewardMin);
+      }
+
+      function renderTimer() {
+        document.getElementById('timerDisplay').textContent = formatMMSS(timerRemainingSec);
+        document.getElementById('timerSubjectRow').classList.toggle('hidden', timerKind !== 'study');
+        document.getElementById('timerSubjectSelect').value = timerSubject;
+
+        document.getElementById('timerSessionTitle').textContent =
+          timerKind === 'study' ? `${timerLabel} — ${SUBJECTS_META[timerSubject].name}` : timerLabel;
+
+        const hint = document.getElementById('timerRewardHint');
+        if (timerKind === 'study') {
+          hint.textContent = `+${timerRewardMin} د شطرنج • +${timerXP} XP`;
+          hint.style.color = 'var(--success)';
+        } else if (timerKind === 'chess') {
+          hint.textContent = `مكافأة من رصيدك (-${Math.abs(timerRewardMin)} د)`;
+          hint.style.color = 'var(--warning)';
+        } else {
+          hint.textContent = `استراحة خفيفة • +${timerXP} XP`;
+          hint.style.color = 'var(--muted-foreground)';
+        }
+
+        const ring = document.getElementById('timerRing');
+        const progress = timerDurationSec > 0 ? 1 - (timerRemainingSec / timerDurationSec) : 0;
+        ring.style.strokeDashoffset = String(RING_CIRC * (1 - progress));
+        ring.style.stroke = timerKind === 'chess' ? 'var(--warning)' : (timerKind === 'break' ? 'var(--success)' : 'var(--primary)');
+
+        const locked = isChessTimerLocked();
+        document.getElementById('timerChessLockNotice').classList.toggle('hidden', !locked);
+        const toggleBtn = document.getElementById('timerToggleBtn');
+        toggleBtn.disabled = locked;
+        toggleBtn.textContent = timerRunning ? 'إيقاف مؤقت' :
+          (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'استكمال' :
+            (timerKind === 'study' ? 'ابدأ المذاكرة' : (timerKind === 'chess' ? 'ابدأ مكافأة الشطرنج' : 'ابدأ الاستراحة')));
+        document.getElementById('timerFinishEarlyBtn').classList.toggle('hidden', locked);
+
+        const badge = document.getElementById('timerActiveBadge');
+        badge.textContent = locked ? 'مقفول' : (timerRunning ? 'قيد التشغيل...' : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'متوقف مؤقتاً' : 'جاهز'));
+        badge.style.color = locked ? 'var(--warning)' : (timerRunning ? 'var(--success)' : 'var(--muted-foreground)');
+        badge.style.borderColor = locked ? 'var(--warning)' : (timerRunning ? 'var(--success)' : 'var(--border)');
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          const active = btn.dataset.mode === timerMode && !timerLinkedTaskId;
+          btn.classList.toggle('btn-primary', active);
+        });
+      }
+
+      function stopTimerInterval() { clearInterval(timerInterval); timerInterval = null; timerRunning = false; }
+      function selectTimerPreset(mode, kind, mins, xp, reward, label, subject = null, linkedTaskId = null) {
+        stopTimerInterval();
+        timerMode = mode; timerKind = kind; timerDurationSec = mins * 60; timerRemainingSec = mins * 60;
+        timerXP = xp; timerRewardMin = reward; timerLabel = label;
+        if (subject && SUBJECTS_META[subject]) timerSubject = subject;
+        timerLinkedTaskId = linkedTaskId;
+        renderTimer();
+      }
+
+      function completeTimerSession() {
+        if (isChessTimerLocked()) return;
+        stopTimerInterval();
+        const minsLogged = Math.max(1, Math.round(timerDurationSec / 60));
+        const today = getTodayKey();
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        let logTitle = timerLabel, msg = '';
+
+        if (timerKind === 'study') {
+          const sName = SUBJECTS_META[timerSubject].name;
+          logTitle = `${timerLabel} (${sName})`;
+          state.dailyStudyMinutes[today] = (state.dailyStudyMinutes[today] || 0) + minsLogged;
+          state.subjectMinutes[timerSubject] = (state.subjectMinutes[timerSubject] || 0) + minsLogged;
+          state.totalStudyMinutes = (state.totalStudyMinutes || 0) + minsLogged;
+          state.totalStudySessions = (state.totalStudySessions || 0) + 1;
+          state.chessBankMin = (state.chessBankMin || 0) + timerRewardMin;
+          msg = `عاش يا بطل! كسبت +${timerRewardMin} د شطرنج بعد مذاكرة ${sName}`;
+        } else if (timerKind === 'chess') {
+          state.dailyChessMinutes[today] = (state.dailyChessMinutes[today] || 0) + minsLogged;
+          state.totalChessMinutes = (state.totalChessMinutes || 0) + minsLogged;
+          if (state.strictMode) state.chessBankMin = Math.max(0, (state.chessBankMin || 0) - Math.abs(timerRewardMin));
+          msg = 'انتهت مكافأة الشطرنج! يلا نرجع نكمل مذاكرتنا بنشاط';
+        } else {
+          msg = 'استراحة ممتازة — جاهز لجولة تركيز جديدة!';
+        }
+
+        state.sessions.unshift({ date: today, time: timeStr, title: logTitle, kind: timerKind, mins: minsLogged, xp: timerXP });
+        state.sessions = state.sessions.slice(0, 25);
+
+        if (timerLinkedTaskId) {
+          const t = state.tasks.find(x => x.id === timerLinkedTaskId);
+          if (t && !t.done) { t.done = true; state.totalTasksDone = (state.totalTasksDone || 0) + 1; }
+          timerLinkedTaskId = null;
+        }
+
+        playSound('complete');
+        grantXP(timerXP, msg);
+        timerRemainingSec = timerDurationSec;
+        renderTimer();
+        renderTasks();
+        if (currentTab === 'subjects') renderSubjectsTab();
+        if (currentTab === 'puzzles') renderPuzzle();
+      }
+
+      function toggleTimer() {
+        if (isChessTimerLocked()) { playSound('error'); showToast('ذاكر جلسة أولاً علشان تفتح رصيد الشطرنج!', '🔒'); return; }
+        if (timerRunning) { stopTimerInterval(); renderTimer(); return; }
+        if (timerRemainingSec <= 0) timerRemainingSec = timerDurationSec;
+        timerRunning = true;
+        playSound('move');
+        renderTimer();
+        timerInterval = setInterval(() => {
+          timerRemainingSec -= 1;
+          if (timerRemainingSec <= 0) { timerRemainingSec = 0; completeTimerSession(); }
+          else renderTimer();
+        }, 1000);
+      }
+
+      // ---------- Tasks ----------
+      function calcChessReward(mins) { return Math.max(4, Math.round((mins / 25) * 10)); }
+
+      function renderTasks() {
+        const list = document.getElementById('taskList');
+        const empty = document.getElementById('emptyTasksState');
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('btn-primary', btn.dataset.filter === currentFilter));
+
+        const filtered = state.tasks.filter(t => {
+          const kind = CATEGORY_META[t.category]?.kind || 'life';
+          if (currentFilter === 'study') return kind === 'study';
+          if (currentFilter === 'chess') return kind === 'chess';
+          if (currentFilter === 'done') return t.done;
+          return true;
+        }).sort((a, b) => (a.done !== b.done ? (a.done ? 1 : -1) : (a.time || '99:99').localeCompare(b.time || '99:99')));
+
+        list.innerHTML = '';
+        if (!filtered.length) { empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+
+        filtered.forEach(task => {
+          const meta = CATEGORY_META[task.category] || CATEGORY_META.life;
+          const isStudy = meta.kind === 'study';
+          const isChess = meta.kind === 'chess';
+          const chessDelta = isStudy ? calcChessReward(task.duration) : (isChess ? -Math.min(task.duration, 10) : 0);
+
+          const li = document.createElement('li');
+          li.className = 'task-item';
+          li.style.opacity = task.done ? '0.62' : '1';
+
+          const main = document.createElement('div');
+          main.className = 'task-main';
+
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'check-btn';
+          if (task.done) { checkBtn.style.background = 'var(--success)'; checkBtn.style.borderColor = 'var(--success)'; checkBtn.textContent = '✓'; }
+          checkBtn.addEventListener('click', () => {
+            if (!task.done && isChess && state.strictMode && (state.chessBankMin || 0) < Math.abs(chessDelta)) {
+              playSound('error'); showToast('خلص مهمة مذاكرة الأول لفتح مكافأة الشطرنج!', '🔒'); return;
+            }
+            task.done = !task.done;
+            if (task.done) {
+              state.totalTasksDone = (state.totalTasksDone || 0) + 1;
+              const xpGain = isStudy ? Math.max(20, Math.round((task.duration / 25) * 35)) : 15;
+              const today = getTodayKey();
+              if (isStudy) {
+                state.dailyStudyMinutes[today] = (state.dailyStudyMinutes[today] || 0) + task.duration;
+                state.subjectMinutes[task.category] = (state.subjectMinutes[task.category] || 0) + task.duration;
+                state.totalStudyMinutes = (state.totalStudyMinutes || 0) + task.duration;
+                state.chessBankMin = (state.chessBankMin || 0) + chessDelta;
+              } else if (isChess) {
+                state.dailyChessMinutes[today] = (state.dailyChessMinutes[today] || 0) + task.duration;
+                state.totalChessMinutes = (state.totalChessMinutes || 0) + task.duration;
+                if (state.strictMode) state.chessBankMin = Math.max(0, (state.chessBankMin || 0) - Math.abs(chessDelta));
+              }
+              playSound('success');
+              grantXP(xpGain, isStudy ? `عاش! أنهيت ${meta.label} وكسبت +${chessDelta} د شطرنج` : `أكملت «${task.title}»`);
+            } else {
+              saveState(); renderAllStats();
+            }
+            renderTasks();
+          });
+
+          const textWrap = document.createElement('div');
+          textWrap.style.cssText = 'min-width:0;flex:1;';
+          const titleEl = document.createElement('div');
+          titleEl.className = `task-title break-words ${task.done ? 'task-done-text' : ''}`;
+          titleEl.textContent = task.title;
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'task-meta';
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.style.background = isStudy ? 'color-mix(in srgb,var(--primary) 12%,var(--card))' : (isChess ? 'color-mix(in srgb,var(--warning) 16%,var(--card))' : 'var(--card)');
+          badge.style.color = isStudy ? 'var(--primary)' : (isChess ? 'var(--warning)' : 'var(--muted-foreground)');
+          badge.textContent = `${meta.icon} ${meta.label}`;
+          metaRow.appendChild(badge);
+          if (task.time) {
+            const te = document.createElement('span'); te.dir = 'ltr'; te.className = 'tabular-nums'; te.textContent = `🕒 ${task.time}`;
+            metaRow.appendChild(te);
+          }
+          const de = document.createElement('span'); de.className = 'tabular-nums'; de.textContent = `• ${task.duration} د`;
+          metaRow.appendChild(de);
+          if (isStudy && !task.done) {
+            const re = document.createElement('span'); re.style.color = 'var(--success)'; re.className = 'fw-bold'; re.textContent = `• +${chessDelta} د لعب`;
+            metaRow.appendChild(re);
+          }
+
+          textWrap.appendChild(titleEl);
+          textWrap.appendChild(metaRow);
+          main.appendChild(checkBtn);
+          main.appendChild(textWrap);
+
+          const actions = document.createElement('div');
+          actions.className = 'task-actions';
+          if (!task.done) {
+            const sb = document.createElement('button');
+            sb.type = 'button'; sb.className = 'btn btn-sm'; sb.textContent = '⏱️ ابدأ';
+            sb.addEventListener('click', () => {
+              const kind = meta.kind === 'chess' ? 'chess' : (meta.kind === 'study' ? 'study' : 'break');
+              const xpVal = kind === 'study' ? Math.max(20, Math.round((task.duration / 25) * 40)) : 15;
+              const rewVal = kind === 'study' ? chessDelta : (kind === 'chess' ? -Math.min(task.duration, 10) : 0);
+              selectTimerPreset('custom', kind, task.duration, xpVal, rewVal, task.title, kind === 'study' ? task.category : null, task.id);
+              toggleTimer();
+            });
+            actions.appendChild(sb);
+          }
+          const db = document.createElement('button');
+          db.type = 'button'; db.className = 'del-btn'; db.textContent = '✕';
+          db.addEventListener('click', () => { state.tasks = state.tasks.filter(t => t.id !== task.id); saveState(); renderTasks(); renderAllStats(); });
+          actions.appendChild(db);
+
+          li.appendChild(main);
+          li.appendChild(actions);
+          list.appendChild(li);
+        });
+      }
+
+      // ---------- Subjects ----------
+      function renderSubjectsTab() {
+        const grid = document.getElementById('subjectsGrid');
+        grid.innerHTML = '';
+        Object.keys(SUBJECTS_META).forEach(key => {
+          const meta = SUBJECTS_META[key];
+          const units = state.subjects[key] || [];
+          const done = units.filter(u => u.done).length;
+          const pct = units.length ? Math.round((done / units.length) * 100) : 0;
+          const mins = state.subjectMinutes[key] || 0;
+
+          const card = document.createElement('div');
+          card.className = 'card stack';
+          card.style.gap = '12px';
+
+          const header = document.createElement('div');
+          header.className = 'row';
+          header.style.alignItems = 'flex-start';
+          header.innerHTML = `
+            <div style="min-width:0;flex:1;">
+              <h3 class="h2">${meta.icon} ${meta.full}</h3>
+              <p class="text-xs muted" style="margin:3px 0 0;">${meta.tip}</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm start-subj-btn">⏱️ ذاكرها (25 د)</button>
+          `;
+          header.querySelector('.start-subj-btn').addEventListener('click', () => {
+            switchTab('planner');
+            selectTimerPreset('study25', 'study', 25, 40, 10, 'جلسة مذاكرة مركّزة', key, null);
+            showToast(`تم تجهيز مؤقت ${meta.name} (25 د) — بالتوفيق!`, meta.icon);
+          });
+
+          const prog = document.createElement('div');
+          prog.innerHTML = `
+            <div class="row-nowrap text-xs">
+              <span class="fw-bold tabular-nums">${done} / ${units.length} دروس (${pct}%)</span>
+              <span class="muted tabular-nums">${mins} د مذاكرة</span>
+            </div>
+            <div class="bar-track" style="margin-top:6px;">
+              <div class="bar-fill" style="width:${pct}%;background:${pct === 100 ? 'var(--success)' : 'var(--primary)'};"></div>
+            </div>
+          `;
+
+          const list = document.createElement('ul');
+          list.className = 'clean-list';
+          units.forEach(unit => {
+            const li = document.createElement('li');
+            li.className = 'unit-item';
+            li.style.opacity = unit.done ? '0.62' : '1';
+            const toggle = document.createElement('button');
+            toggle.type = 'button'; toggle.className = 'unit-toggle';
+            toggle.innerHTML = `
+              <span class="unit-check" style="border-color:${unit.done ? 'var(--success)' : 'var(--border)'};background:${unit.done ? 'var(--success)' : 'var(--card)'};">${unit.done ? '✓' : ''}</span>
+              <span class="truncate ${unit.done ? 'task-done-text' : 'fw-bold'}">${unit.title}</span>
+            `;
+            toggle.addEventListener('click', () => {
+              unit.done = !unit.done;
+              if (unit.done) { playSound('success'); grantXP(30, `أنهيت «${unit.title}» في ${meta.name}!`); }
+              else { saveState(); renderAllStats(); }
+              renderSubjectsTab();
+            });
+            const del = document.createElement('button');
+            del.type = 'button'; del.className = 'btn-link muted'; del.textContent = '✕';
+            del.addEventListener('click', () => { state.subjects[key] = state.subjects[key].filter(u => u.id !== unit.id); saveState(); renderSubjectsTab(); renderAllStats(); });
+            li.appendChild(toggle); li.appendChild(del); list.appendChild(li);
+          });
+
+          const form = document.createElement('form');
+          form.style.cssText = 'display:flex;gap:8px;margin-top:auto;';
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.placeholder = 'أضف اسم درس أو وحدة...'; inp.className = 'input input-bg'; inp.style.flex = '1';
+          const sub = document.createElement('button');
+          sub.type = 'submit'; sub.className = 'btn btn-sm'; sub.textContent = '+ درس';
+          form.appendChild(inp); form.appendChild(sub);
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            const val = inp.value.trim(); if (!val) return;
+            state.subjects[key].push({ id: `${key}_${Date.now()}`, title: val, done: false });
+            saveState(); renderSubjectsTab(); renderAllStats();
+          });
+
+          card.appendChild(header); card.appendChild(prog); card.appendChild(list); card.appendChild(form);
+          grid.appendChild(card);
+        });
+      }
+
+      // ---------- Puzzles ----------
+      const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+      const RANKS_BOARD = ['8', '7', '6', '5', '4', '3', '2', '1'];
+      function isWhitePiece(p) { return p && p === p.toUpperCase(); }
+      function isPuzzleLocked() { return state.strictMode && (state.chessBankMin || 0) < 5; }
+
+      function renderPuzzleList() {
+        const grid = document.getElementById('puzzleListGrid');
+        grid.innerHTML = '';
+        PUZZLES.forEach((p, idx) => {
+          const solved = state.solvedPuzzles.includes(p.id);
+          const active = idx === currentPuzzleIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'subcard row-nowrap';
+          btn.style.cssText = `cursor:pointer;text-align:right;width:100%;border-color:${active ? 'var(--primary)' : 'var(--border)'};background:${active ? 'color-mix(in srgb,var(--primary) 12%,var(--card))' : 'var(--background)'};`;
+          btn.innerHTML = `
+            <div style="min-width:0;">
+              <div class="text-sm fw-bold truncate">${idx + 1}. ${p.title}</div>
+              <div class="text-xs muted">المستوى: ${p.difficulty}</div>
+            </div>
+            <span class="text-xs fw-bold" style="color:${solved ? 'var(--success)' : 'var(--muted-foreground)'};">${solved ? '✓ محلول' : '○'}</span>
+          `;
+          btn.addEventListener('click', () => { currentPuzzleIdx = idx; selectedSquare = null; showHint = false; solvedMoveAnimation = false; renderPuzzle(); });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderPuzzle() {
+        const p = PUZZLES[currentPuzzleIdx];
+        const locked = isPuzzleLocked();
+        document.getElementById('puzzleLockBanner').classList.toggle('hidden', !locked);
+        document.getElementById('boardLockOverlay').classList.toggle('hidden', !locked);
+
+        document.getElementById('puzzleTitle').textContent = `اللغز ${currentPuzzleIdx + 1}: ${p.title}`;
+        const alreadySolved = state.solvedPuzzles.includes(p.id);
+        const badge = document.getElementById('puzzleStatusBadge');
+        badge.textContent = alreadySolved ? '✓ مكتمل' : p.difficulty;
+        badge.style.color = alreadySolved ? 'var(--success)' : 'var(--muted-foreground)';
+        badge.style.borderColor = alreadySolved ? 'var(--success)' : 'var(--border)';
+
+        const fb = document.getElementById('puzzleFeedback');
+        if (solvedMoveAnimation) { fb.style.borderColor = 'var(--success)'; fb.innerHTML = `<strong style="color:var(--success);">كش مات (${p.san})!</strong> ${p.explanation}`; }
+        else if (showHint) { fb.style.borderColor = 'var(--warning)'; fb.innerHTML = `<strong>💡 تلميح:</strong> ${p.hint}`; }
+        else { fb.style.borderColor = 'var(--border)'; fb.textContent = 'اضغط على القطعة البيضاء التي تريد تحريكها، ثم اضغط على المربع الهدف لتحقيق كش مات في نقلة واحدة.'; }
+
+        const boardPieces = { ...p.pieces };
+        if (solvedMoveAnimation) { boardPieces[p.to] = boardPieces[p.from]; delete boardPieces[p.from]; }
+
+        const board = document.getElementById('chessBoard');
+        board.innerHTML = '';
+        for (let r = 0; r < 8; r++) {
+          for (let f = 0; f < 8; f++) {
+            const sq = `${FILES[f]}${RANKS_BOARD[r]}`;
+            const piece = boardPieces[sq];
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = `sq ${(r + f) % 2 === 0 ? 'sq-light' : 'sq-dark'}`;
+            cell.setAttribute('aria-label', sq);
+            if (selectedSquare === sq && !solvedMoveAnimation) cell.classList.add('sq-selected');
+            if (showHint && sq === p.from && !solvedMoveAnimation) cell.classList.add('sq-hint');
+            if (solvedMoveAnimation && sq === p.from) cell.classList.add('sq-last');
+            if (solvedMoveAnimation && sq === p.to) cell.classList.add('sq-solved-target');
+            if (solvedMoveAnimation && sq === p.checkSquare) cell.classList.add('sq-check');
+            if (f === 0) {
+              const rl = document.createElement('span'); rl.className = 'rank-lbl'; rl.textContent = RANKS_BOARD[r]; cell.appendChild(rl);
+            }
+            if (piece && PIECE_SVG[piece]) {
+              const wrap = document.createElement('div'); wrap.className = 'piece-wrap'; wrap.innerHTML = PIECE_SVG[piece]; cell.appendChild(wrap);
+            }
+            cell.addEventListener('click', () => handleSquareClick(sq, piece));
+            board.appendChild(cell);
+          }
+        }
+        renderPuzzleList();
+      }
+
+      function handleSquareClick(sq, piece) {
+        if (isPuzzleLocked() || solvedMoveAnimation) return;
+        const p = PUZZLES[currentPuzzleIdx];
+        if (!selectedSquare) { if (isWhitePiece(piece)) { selectedSquare = sq; playSound('move'); renderPuzzle(); } return; }
+        if (selectedSquare === sq) { selectedSquare = null; renderPuzzle(); return; }
+        if (isWhitePiece(piece)) { selectedSquare = sq; playSound('move'); renderPuzzle(); return; }
+
+        if (selectedSquare === p.from && sq === p.to) {
+          selectedSquare = null; solvedMoveAnimation = true;
+          const isNew = !state.solvedPuzzles.includes(p.id);
+          if (state.strictMode) state.chessBankMin = Math.max(0, (state.chessBankMin || 0) - 5);
+          const today = getTodayKey();
+          state.dailyChessMinutes[today] = (state.dailyChessMinutes[today] || 0) + 5;
+          state.totalChessMinutes = (state.totalChessMinutes || 0) + 5;
+          if (isNew) { state.solvedPuzzles.push(p.id); playSound('complete'); grantXP(25, `حللت لغز «${p.title}»`); }
+          else { saveState(); renderAllStats(); playSound('success'); showToast(`أحسنت! (${p.san})`, '♞'); }
+          renderPuzzle();
+        } else {
+          selectedSquare = null; playSound('error');
+          const b = document.getElementById('chessBoard'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+          const fb = document.getElementById('puzzleFeedback'); fb.style.borderColor = 'var(--error)';
+          fb.textContent = 'ليست النقلة القاضية — حاول مرة أخرى أو اضغط «تلميح»!';
+        }
+      }
+
+      // ---------- Progress ----------
+      function getBadges() {
+        const unitsDone = getUnitTotals().done;
+        const todayStudy = state.dailyStudyMinutes[getTodayKey()] || 0;
+        const todayChess = state.dailyChessMinutes[getTodayKey()] || 0;
+        return [
+          { icon: '🌱', title: 'كاسر الجمود', desc: 'أنهِ أول جلسة مذاكرة أو مهمة', unlocked: state.totalStudySessions >= 1 || state.totalStudyMinutes >= 15 },
+          { icon: '📚', title: 'بطل الساعتين', desc: 'اجمع 120 دقيقة مذاكرة مركّزة', unlocked: state.totalStudyMinutes >= 120 },
+          { icon: '✅', title: 'خمس دروس كاملة', desc: 'أنجز 5 دروس من خطة الـ 5 مواد', unlocked: unitsDone >= 5 },
+          { icon: '⚖️', title: 'ملك التوازن', desc: 'ذاكر 50+ د وكافئ نفسك بالشطرنج بدون تخطي المذاكرة', unlocked: todayStudy >= 50 && todayChess >= 5 && todayStudy >= todayChess * 2 },
+          { icon: '🧩', title: 'قناص الألغاز', desc: 'حل 3 ألغاز شطرنج كمكافأة', unlocked: state.solvedPuzzles.length >= 3 },
+          { icon: '🔥', title: 'مثابر لـ 3 أيام', desc: 'استمر 3 أيام متتالية في خطة الإنقاذ', unlocked: state.streak >= 3 }
+        ];
+      }
+
+      function renderProgressTab() {
+        const chart = document.getElementById('weeklyChart'); chart.innerHTML = '';
+        let maxVal = state.dailyGoalStudyMin || 180;
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const key = getTodayKey(-i);
+          const study = state.dailyStudyMinutes[key] || 0;
+          const chess = state.dailyChessMinutes[key] || 0;
+          if (study > maxVal) maxVal = study; if (chess > maxVal) maxVal = chess;
+          const d = new Date(); d.setDate(d.getDate() - i);
+          let label = key.slice(5);
+          try { label = new Intl.DateTimeFormat('ar-EG', { weekday: 'short' }).format(d); } catch {}
+          days.push({ label, study, chess, isToday: i === 0 });
+        }
+        days.forEach(day => {
+          const sPct = day.study > 0 ? Math.max(6, Math.round((day.study / maxVal) * 100)) : 2;
+          const cPct = day.chess > 0 ? Math.max(6, Math.round((day.chess / maxVal) * 100)) : 2;
+          const col = document.createElement('div'); col.className = 'chart-col';
+          col.innerHTML = `
+            <span class="text-xs muted tabular-nums">${day.study > 0 ? day.study : ''}</span>
+            <div class="chart-bars">
+              <div class="chart-bar" style="height:${sPct}%;background:var(--primary);" title="مذاكرة: ${day.study} د"></div>
+              <div class="chart-bar" style="height:${cPct}%;background:var(--warning);" title="شطرنج: ${day.chess} د"></div>
+            </div>
+            <span class="text-xs truncate ${day.isToday ? 'fw-bold' : 'muted'}">${day.label}</span>
+          `;
+          chart.appendChild(col);
+        });
+
+        const sBars = document.getElementById('subjectMinutesBars'); sBars.innerHTML = '';
+        const maxSubj = Math.max(60, ...Object.values(state.subjectMinutes || {}));
+        Object.keys(SUBJECTS_META).forEach(key => {
+          const meta = SUBJECTS_META[key];
+          const mins = state.subjectMinutes[key] || 0;
+          const pct = mins > 0 ? Math.max(4, Math.round((mins / maxSubj) * 100)) : 0;
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div class="row-nowrap"><span class="fw-bold">${meta.icon} ${meta.name}</span><span class="muted tabular-nums">${mins} دقيقة</span></div>
+            <div class="bar-track" style="margin-top:5px;"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          `;
+          sBars.appendChild(row);
+        });
+
+        const badges = getBadges();
+        document.getElementById('badgesCountLabel').textContent = `${badges.filter(b => b.unlocked).length} / ${badges.length} مفتوحة`;
+        const bGrid = document.getElementById('badgesGrid'); bGrid.innerHTML = '';
+        badges.forEach(b => {
+          const c = document.createElement('div'); c.className = 'badge-card';
+          c.style.background = b.unlocked ? 'color-mix(in srgb,var(--success) 10%,var(--background))' : 'var(--background)';
+          c.style.opacity = b.unlocked ? '1' : '0.65';
+          c.innerHTML = `<div style="font-size:24px;">${b.unlocked ? b.icon : '🔒'}</div><div><div class="text-sm fw-bold">${b.title}</div><div class="text-xs muted" style="margin-top:2px;">${b.desc}</div></div>`;
+          bGrid.appendChild(c);
+        });
+
+        const ladder = document.getElementById('rankLadder'); ladder.innerHTML = '';
+        RANKS.forEach(r => {
+          const unlocked = state.xp >= r.minXP;
+          const li = document.createElement('li'); li.className = 'rank-row';
+          li.style.background = unlocked ? 'color-mix(in srgb,var(--primary) 10%,var(--background))' : 'var(--background)';
+          li.style.opacity = unlocked ? '1' : '0.62';
+          li.innerHTML = `<div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="font-size:18px;">${r.icon}</span><div><div class="fw-bold">${r.title}</div><div class="text-xs muted">${r.desc}</div></div></div><span class="tabular-nums fw-bold">${r.minXP} XP</span>`;
+          ladder.appendChild(li);
+        });
+
+        const log = document.getElementById('sessionLogList'); log.innerHTML = '';
+        if (!state.sessions.length) {
+          log.innerHTML = `<li class="empty-state">لسه ما سجّلتش جلسة — ابدأ بأول 25 دقيقة دلوقتي!</li>`;
+        } else {
+          state.sessions.slice(0, 10).forEach(s => {
+            const li = document.createElement('li'); li.className = 'rank-row'; li.style.background = 'var(--background)';
+            li.innerHTML = `<div class="truncate"><strong>${s.title}</strong> <span class="muted">• ${s.mins} د</span></div><div style="display:flex;gap:8px;flex-shrink:0;" class="tabular-nums muted"><span style="color:var(--success);">+${s.xp} XP</span><span dir="ltr">${s.date} ${s.time}</span></div>`;
+            log.appendChild(li);
+          });
+        }
+      }
+
+      // ---------- Events ----------
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.getElementById('jumpSubjectsBtn').addEventListener('click', () => switchTab('subjects'));
+      document.getElementById('puzzleGoStudyBtn').addEventListener('click', () => { switchTab('planner'); selectTimerPreset('study25', 'study', 25, 40, 10, 'جلسة مذاكرة مركّزة', timerSubject, null); });
+      document.getElementById('switchToStudyBtn').addEventListener('click', () => selectTimerPreset('study25', 'study', 25, 40, 10, 'جلسة مذاكرة مركّزة', timerSubject, null));
+      document.getElementById('nextQuoteBtn').addEventListener('click', () => { quoteIdx = (quoteIdx + 1) % QUOTES.length; renderDateAndQuote(); });
+      document.getElementById('examDateInput').addEventListener('change', e => { if (e.target.value) { state.examDate = e.target.value; saveState(); renderAllStats(); } });
+      document.getElementById('strictModeToggle').addEventListener('click', () => {
+        state.strictMode = !state.strictMode; saveState(); renderAllStats(); renderTimer();
+        if (currentTab === 'puzzles') renderPuzzle();
+        showToast(state.strictMode ? 'تم تفعيل وضع الإنقاذ (الشطرنج بالمذاكرة)' : 'الوضع المرن مفعّل — حاول تلتزم برضه!', state.strictMode ? '🔒' : '🔓');
+      });
+      document.getElementById('soundToggleBtn').addEventListener('click', () => { state.soundEnabled = !state.soundEnabled; saveState(); renderAllStats(); });
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectTimerPreset(btn.dataset.mode, btn.dataset.kind, Number(btn.dataset.mins), Number(btn.dataset.xp), Number(btn.dataset.reward), btn.dataset.label, timerSubject, null));
+      });
+      document.getElementById('timerSubjectSelect').addEventListener('change', e => { timerSubject = e.target.value; renderTimer(); });
+      document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', () => { stopTimerInterval(); timerRemainingSec = timerDurationSec; renderTimer(); });
+      document.getElementById('timerFinishEarlyBtn').addEventListener('click', completeTimerSession);
+      document.getElementById('dailyGoalSelect').addEventListener('change', e => { state.dailyGoalStudyMin = Number(e.target.value); saveState(); renderAllStats(); if (currentTab === 'progress') renderProgressTab(); });
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { currentFilter = btn.dataset.filter; renderTasks(); }));
+
+      document.getElementById('generateTodayPlanBtn').addEventListener('click', () => {
+        const keptDone = state.tasks.filter(t => t.done);
+        const nowId = Date.now();
+        const generated = Object.keys(SUBJECTS_META).map((key, idx) => {
+          const nextUnit = (state.subjects[key] || []).find(u => !u.done);
+          return {
+            id: `gen_${nowId}_${idx}`,
+            title: nextUnit ? `${SUBJECTS_META[key].name}: ${nextUnit.title}` : `${SUBJECTS_META[key].name}: مراجعة وحل أسئلة`,
+            category: key,
+            time: `${String(16 + idx).padStart(2, '0')}:30`,
+            duration: 25,
+            done: false
+          };
+        });
+        generated.splice(2, 0, { id: `gen_${nowId}_chess`, title: 'مكافأة شطرنج (بعد أول جلستين مذاكرة)', category: 'chess', time: '18:05', duration: 10, done: false });
+        state.tasks = [...keptDone, ...generated];
+        saveState(); renderTasks(); renderAllStats();
+        showToast('تم تجهيز جدول متوازن للـ 5 مواد + مكافأة شطرنج!', '🔄');
+      });
+
+      document.getElementById('addTaskForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('taskTitleInput').value.trim(); if (!title) return;
+        state.tasks.push({
+          id: `t_${Date.now()}`, title,
+          category: document.getElementById('taskCategoryInput').value,
+          time: document.getElementById('taskTimeInput').value || '',
+          duration: Math.max(5, Math.min(120, Number(document.getElementById('taskDurationInput').value) || 25)),
+          done: false
+        });
+        document.getElementById('taskTitleInput').value = '';
+        saveState(); renderTasks(); renderAllStats(); playSound('move'); showToast('أُضيفت المهمة إلى جدول اليوم', '📅');
+      });
+
+      document.getElementById('puzzleHintBtn').addEventListener('click', () => { showHint = true; renderPuzzle(); });
+      document.getElementById('puzzleResetBtn').addEventListener('click', () => { selectedSquare = null; showHint = false; solvedMoveAnimation = false; renderPuzzle(); });
+      document.getElementById('puzzleNextBtn').addEventListener('click', () => { currentPuzzleIdx = (currentPuzzleIdx + 1) % PUZZLES.length; selectedSquare = null; showHint = false; solvedMoveAnimation = false; renderPuzzle(); });
+
+      document.getElementById('resetAllDataBtn').addEventListener('click', e => {
+        const btn = e.currentTarget;
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true; btn.textContent = 'اضغط مرة أخرى للتأكيد!';
+          btn.style.color = 'var(--error)'; btn.style.borderColor = 'var(--error)';
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => { resetConfirmArmed = false; btn.textContent = 'إعادة ضبط البيانات'; btn.style.color = ''; btn.style.borderColor = ''; }, 4000);
+          return;
+        }
+        resetConfirmArmed = false; btn.textContent = 'إعادة ضبط البيانات'; btn.style.color = ''; btn.style.borderColor = '';
+        stopTimerInterval(); state = defaultState(); saveState();
+        selectTimerPreset('study25', 'study', 25, 40, 10, 'جلسة مذاكرة مركّزة', 'math', null);
+        renderAllStats(); renderTasks(); renderSubjectsTab(); renderPuzzle(); renderProgressTab();
+        showToast('تمت إعادة ضبط البيانات بنجاح', '↺');
+      });
+
+      renderDateAndQuote();
+      renderAllStats();
+      renderTimer();
+      renderTasks();
+      renderPuzzle();
+      switchTab('planner');
+    })();
+  </script>
+</body>
+</html>
